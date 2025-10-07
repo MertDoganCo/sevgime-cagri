@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevgi'ye Acil Çağrı</title>
+    <!-- Tailwind CSS ve Google Fonts'u dahil ediyoruz -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Konfeti efekti için script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Sayfa için özel fontları tanımlıyoruz */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwriting {
+            font-family: 'Pacifico', cursive;
+        }
+    </style>
+</head>
+<body class="bg-red-50 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Ana İçerik Kartı -->
+    <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-lg w-full text-center transform transition-all hover:scale-105 duration-500">
+        
+        <!-- Başlık Bölümü -->
+        <div class="mb-6">
+            <div class="text-6xl mb-4 animate-pulse">❤️‍🩹</div>
+            <h1 class="text-3xl font-bold text-gray-800 handwriting text-red-500">Acil İlgi Bildirimi</h1>
+            <p class="text-gray-500 mt-2">Hastanız Mert'in durumu kritikleşiyor!</p>
+        </div>
+
+        <!-- Teşhis Raporu -->
+        <div class="bg-orange-50 border-l-4 border-orange-500 text-orange-800 p-4 rounded-lg text-left mb-6 shadow-md">
+            <h2 class="font-bold mb-2 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+                Teşhis Raporu
+            </h2>
+            <ul class="list-disc list-inside space-y-1.5 pl-2">
+                <li><span class="font-semibold">Akut Sevgi Eksikliği:</span> Seviye tehlikeli derecede düşük.</li>
+                <li><span class="font-semibold">Kronik İlgiye Muhtaçlık:</span> Acil müdahale gerektiriyor.</li>
+                <li><span class="font-semibold">Sarılma Yoksunluğu Sendromu:</span> Belirtiler giderek şiddetlenmekte.</li>
+            </ul>
+        </div>
+
+        <!-- Tedavi Planı (Reçete) -->
+        <div class="bg-green-50 border-l-4 border-green-500 text-green-800 p-4 rounded-lg text-left mb-6 shadow-md">
+            <h2 class="font-bold mb-2 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                </svg>
+                Uygulanacak Tedavi (Reçete)
+            </h2>
+             <ul class="list-disc list-inside space-y-1.5 pl-2">
+                <li>Günde en az 10 doz öpücük.</li>
+                <li>Sınırsız sarılma seansı.</li>
+                <li>"Aşkım" ve "Bitanem" kelimeleriyle bol bol pansuman.</li>
+                <li>Acil durumlar için bir adet sıcak çorba ve tatlı dil.</li>
+            </ul>
+        </div>
+
+        <!-- İlgi Barometresi -->
+        <div class="mb-8">
+            <h3 class="font-semibold text-gray-700 mb-2">Mert'in İlgi Barometresi</h3>
+            <div class="w-full bg-gray-200 rounded-full h-6 shadow-inner">
+                <div id="progressBar" class="bg-gradient-to-r from-pink-500 to-red-500 h-6 rounded-full text-center text-white text-xs font-semibold flex items-center justify-center transition-all duration-1000 ease-out" style="width: 10%">
+                    Kritik!
+                </div>
+            </div>
+        </div>
+
+        <!-- Eylem Butonu -->
+        <button id="ilgiButton" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-xl transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+            ❤️ HEMEN TEDAVİYİ UYGULA ❤️
+        </button>
+
+        <!-- Başarı Mesajı (Gizli) -->
+        <div id="successMessage" class="hidden mt-6 p-4 bg-teal-100 border-t-4 border-teal-500 rounded-b text-teal-900 shadow-md">
+            <p class="font-bold">Tedavi Başladı!</p>
+            <p class="text-sm">Hastanın keyfi anında yerine geldi. Harikasın Sevgi!</p>
+        </div>
+    </div>
+
+    <!-- Buton için JavaScript kodu -->
+    <script>
+        const ilgiButton = document.getElementById('ilgiButton');
+        const successMessage = document.getElementById('successMessage');
+        const progressBar = document.getElementById('progressBar');
+
+        ilgiButton.addEventListener('click', () => {
+            // Konfeti efektini başlat
+            const duration = 2 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+
+            // Barometreyi doldur ve yazısını değiştir
+            progressBar.style.width = '100%';
+            progressBar.innerText = 'Sevgiyle Doldu!';
+
+            // Butonu gizle ve başarı mesajını göster
+            setTimeout(() => {
+                ilgiButton.style.display = 'none';
+                successMessage.classList.remove('hidden');
+            }, 1500); // Animasyonun bitmesi için biraz bekle
+        });
+    </script>
+</body>
+</html>
+
